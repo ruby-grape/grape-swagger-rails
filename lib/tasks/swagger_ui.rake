@@ -4,6 +4,26 @@ require 'fileutils'
 require 'git'
 require 'tmpdir'
 
+module GrapeSwaggerRails
+  # Rewrites the Swagger UI stylesheet so that Sprockets apps that compress CSS with sassc (libsass) can compile it.
+  # CSS function names are case-insensitive but libsass function names are not, so upper-casing a function keeps the
+  # browser behaviour and makes libsass leave it untouched.
+  module SwaggerUiCss
+    # libsass evaluates min() and max() as Sass functions and fails on mixed units such as min(60vh,800px).
+    MIN_MAX = /(?<![\w-])(min|max)\(/
+
+    # libsass evaluates color functions as Sass functions and fails on relative color syntax such as
+    # rgb(from red r g b), which Tailwind CSS v4 emits in a feature query.
+    RELATIVE_COLOR = /(?<![\w-])(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(\s*from\b/
+
+    def self.sassc_compatible(css)
+      css
+        .gsub(MIN_MAX) { "#{Regexp.last_match(1).upcase}(" }
+        .gsub(RELATIVE_COLOR) { |match| match.sub(Regexp.last_match(1), Regexp.last_match(1).upcase) }
+    end
+  end
+end
+
 namespace :swagger_ui do
   namespace :dist do
     desc 'Update Swagger UI assets from swagger-api/swagger-ui.'
@@ -41,12 +61,7 @@ namespace :swagger_ui do
         end
 
         puts 'Copying stylesheet assets ...'
-        # Sprockets apps that compress CSS with sassc (libsass) evaluate min() and max() as Sass
-        # functions and fail on mixed units such as min(60vh,800px). CSS function names are
-        # case-insensitive but libsass function names are not, so upper-casing them keeps the
-        # browser behaviour and makes libsass leave them untouched.
-        css = File.read(File.join(dist, 'swagger-ui.css'))
-        css = css.gsub(/(?<![\w-])(min|max)\(/) { "#{Regexp.last_match(1).upcase}(" }
+        css = GrapeSwaggerRails::SwaggerUiCss.sassc_compatible(File.read(File.join(dist, 'swagger-ui.css')))
         File.write(File.join(root, 'app/assets/stylesheets/grape_swagger_rails/swagger-ui.css'), css)
 
         semver = version.sub(/\Av/, '')
