@@ -1,5 +1,6 @@
 ### Next Release
 
+* [#191](https://github.com/ruby-grape/grape-swagger-rails/pull/191): Bump Swagger UI to 5.36.0 - [@github-actions[bot]](https://github.com/apps/github-actions).
 * [#192](https://github.com/ruby-grape/grape-swagger-rails/pull/192): Fix sassc errors on relative color syntax in the Swagger UI stylesheet - [@dblock](https://github.com/dblock).
 * Your contribution here.
 
