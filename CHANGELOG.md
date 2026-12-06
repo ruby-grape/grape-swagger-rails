@@ -1,5 +1,6 @@
 ### Next Release
 
+* [#192](https://github.com/ruby-grape/grape-swagger-rails/pull/192): Fix sassc errors on relative color syntax in the Swagger UI stylesheet - [@dblock](https://github.com/dblock).
 * Your contribution here.
 
 ### 2.0.3 (2026/11/18)
