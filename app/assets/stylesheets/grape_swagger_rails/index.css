@@ -261,9 +261,14 @@ html[data-theme="dark"] .swagger-ui input[type="email"],
 html[data-theme="dark"] .swagger-ui input[type="file"],
 html[data-theme="dark"] .swagger-ui textarea,
 html[data-theme="dark"] .swagger-ui select {
-  background: #111827;
+  background-color: #111827;
   color: #f8fafc;
   border-color: #334155;
+}
+
+/* Swagger UI draws the select chevron as a dark background image; keep it and make it light. */
+html[data-theme="dark"] .swagger-ui select {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23cbd5e1' d='M13.418 7.859a.695.695 0 0 1 .978 0 .68.68 0 0 1 0 .969l-3.908 3.83a.697.697 0 0 1-.979 0l-3.908-3.83a.68.68 0 0 1 0-.969.695.695 0 0 1 .978 0L10 11z'/></svg>");
 }
 
 html[data-theme="dark"] .swagger-ui .btn,
