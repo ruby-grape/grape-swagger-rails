@@ -2,6 +2,7 @@
 
 * [#191](https://github.com/ruby-grape/grape-swagger-rails/pull/191): Bump Swagger UI to 5.36.0 - [@github-actions[bot]](https://github.com/apps/github-actions).
 * [#192](https://github.com/ruby-grape/grape-swagger-rails/pull/192): Fix sassc errors on relative color syntax in the Swagger UI stylesheet - [@dblock](https://github.com/dblock).
+* [#194](https://github.com/ruby-grape/grape-swagger-rails/pull/194): Keep the select chevron visible in dark mode - [@moskvin](https://github.com/moskvin).
 * Your contribution here.
 
 ### 2.0.3 (2026/11/18)
